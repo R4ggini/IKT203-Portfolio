@@ -12,6 +12,8 @@
 template<typename T>
 class TCollection {
 public:
+    virtual ~TCollection() = default;
+
     int GetSize() const;        // Get how many elements are in collection
     bool IsEmpty() const;       // Check to see if the collection is empty
     virtual void Clear() = 0;   // To be overridden by classes inheriting from it

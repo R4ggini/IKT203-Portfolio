@@ -14,12 +14,12 @@
 */
 
 template <typename T>
-class TStack : TCollection<T> {
+class TStack : public TCollection<T> {
 public:
     TStack();
-    ~TStack();
+    ~TStack() override;
 
-    void Push(T data);
+    void Push(T *data);
     T* Pop();
     T* Peek();
     void Clear() override;
@@ -45,12 +45,15 @@ TStack<T>::~TStack() {
 }
 
 template <typename T>
-void TStack<T>::Push(T data) {
+void TStack<T>::Push(T* data) {
     auto newNode = new TNode<T>(data, head, head->GetNext()); // Create new node with data
 
     // Adjust pointers
     newNode->GetNext()->SetPrev(newNode);
     head->SetNext(newNode);
+
+    // Update size
+    ++this->size;
 }
 
 template <typename T>
@@ -67,6 +70,9 @@ T* TStack<T>::Pop() {
 
     // Remove node
     delete node;
+
+    // Update size
+    --this->size;
 
     // Get data
     return nodeData;
@@ -86,4 +92,7 @@ void TStack<T>::Clear() {
         delete current;                             // Deletes node
         current = next;                             // Iterates the node to be deleted
     }
+
+    // Update size
+    this->size = 0;
 }

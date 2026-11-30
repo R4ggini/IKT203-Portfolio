@@ -18,7 +18,7 @@ template<typename T>
 class TQueue : public TCollection<T> {
 public:
     TQueue();
-    ~TQueue();
+    ~TQueue() override;
 
     void Enqueue(T* data);  // Adds data to back of queue
     T* Dequeue();           // Returns data of first node in list

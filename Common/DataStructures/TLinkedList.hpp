@@ -20,13 +20,15 @@ template<typename T>
 class TLinkedList : public TCollection<T> {
 public:
     TLinkedList(bool isOwner);
-    ~TLinkedList();
+    ~TLinkedList() override;
 
     TNode<T>* GetHead();
     TNode<T>* GetTail();
 
     void Append(T* data);       // Creates new node with the data at the back of the list
     void Prepend(T* data);      // Creates new node with the data at the front of the list
+
+    T* GetElementByIndex(int index); // Gets The data object of node no. "index"
 
     void Clear() override;      // Removes every element in linked list
 private:
@@ -110,4 +112,3 @@ void TLinkedList<T>::Clear() {
     tail->SetPrev(head);
     this->size = 0;
 }
-
