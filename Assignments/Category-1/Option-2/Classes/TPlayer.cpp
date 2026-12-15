@@ -4,8 +4,6 @@
 
 #include "TPlayer.h"
 
-#include <numbers>
-
 #include "StructureReader.h"
 
 // Data is initialized here and not in main to comply with SOC
@@ -17,6 +15,9 @@ TPlayer::TPlayer() {
 
     // Populate masterLibrary
     ReadSongsFromFile(this, &TPlayer::OnSongRead);
+
+    // Pointer to keep track of where in the library the user has traversed to
+    traversedSong = masterLibrary->GetHead()->GetNext();
 }
 
 // Ensures memory isn't leaked
@@ -27,23 +28,48 @@ TPlayer::~TPlayer() {
     delete masterLibrary;
 }
 
-// Return is based on if a new song now plays
-bool TPlayer::PlayNext() {
-    // Move current song onto history stack
-    if (currentSong != nullptr) {
-        historyStack->Push(currentSong);
+TSong* TPlayer::TraverseForward() {
+    // Empty library: traversedSong is the tail dummy node
+    if (traversedSong == masterLibrary->GetTail()) return nullptr;
+
+    if (traversedSong->GetNext() == masterLibrary->GetTail()) {
+        return nullptr;
+    }
+    traversedSong = traversedSong->GetNext();
+    return traversedSong->GetData();
+}
+
+TSong* TPlayer::TraverseBackward() {
+    // Empty library: traversedSong is the tail dummy node
+    if (traversedSong == masterLibrary->GetTail()) return nullptr;
+
+    if (traversedSong->GetPrev() == masterLibrary->GetHead()) {
+        return nullptr;
     }
 
-    // Retrieve next song to be played
-    if (!wishQueue->IsEmpty()) {
-        currentSong = wishQueue->Dequeue();
-        return true;
-    }
-    if (!mainQueue->IsEmpty()) {
-        currentSong = mainQueue->Dequeue();
-        return true;
-    }
-    return false;
+    traversedSong = traversedSong->GetPrev();
+    return traversedSong->GetData();
+}
+
+TSong *TPlayer::GetTraversedSong() {
+    return traversedSong->GetData();
+}
+
+// Return is based on if a new song now plays
+bool TPlayer::PlayNext() {
+    // Retrieve next song to be played, wish queue has priority
+    TSong* nextSong = nullptr;
+    if (!wishQueue->IsEmpty()) nextSong = wishQueue->Dequeue();
+    else if (!mainQueue->IsEmpty()) nextSong = mainQueue->Dequeue();
+
+    // Current song keeps playing if there is nothing to skip to
+    if (nextSong == nullptr) return false;
+
+    // Move current song onto history stack
+    if (currentSong != nullptr) historyStack->Push(currentSong);
+
+    currentSong = nextSong;
+    return true;
 }
 
 // Return is based on if a song from the history stack is set as currently playing
@@ -57,11 +83,13 @@ bool TPlayer::PlayPrevious() {
 }
 
 bool TPlayer::AddToQueue(TSong *song) {
+    if (song == nullptr) return false;
     mainQueue->Enqueue(song);
     return true;
 }
 
 bool TPlayer::AddToPriorityQueue(TSong* song) {
+    if (song == nullptr) return false;
     wishQueue->Enqueue(song);
     return true;
 }

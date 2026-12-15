@@ -22,6 +22,10 @@ public:
     TLinkedList(bool isOwner);
     ~TLinkedList() override;
 
+    // Copying would share the nodes and delete them twice
+    TLinkedList(const TLinkedList&) = delete;
+    TLinkedList& operator=(const TLinkedList&) = delete;
+
     TNode<T>* GetHead();
     TNode<T>* GetTail();
 

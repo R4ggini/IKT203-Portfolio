@@ -7,7 +7,6 @@ add_executable(Category-1
     main.cpp
         Option-2/Classes/TSong.cpp
         Option-2/Classes/TSong.h
-        Option-2/Classes/EMusicGenreType.h
         Option-2/Classes/TPlayer.cpp
         Option-2/Classes/TPlayer.h
         Option-2/Classes/TPlayerMenu.cpp

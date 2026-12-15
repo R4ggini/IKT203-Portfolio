@@ -4,9 +4,8 @@
 
 int RunApp(int argc, char* argv[]) {
     TPlayerMenu* playerMenu = new TPlayerMenu();
-    while (true) {
-        playerMenu->MainMenu();
-    }
+    while (playerMenu->MainMenu()) {}
 
+    delete playerMenu;
     return 0;
 }

@@ -20,6 +20,10 @@ public:
     TQueue();
     ~TQueue() override;
 
+    // Copying would share the nodes and delete them twice
+    TQueue(const TQueue&) = delete;
+    TQueue& operator=(const TQueue&) = delete;
+
     void Enqueue(T* data);  // Adds data to back of queue
     T* Dequeue();           // Returns data of first node in list
 

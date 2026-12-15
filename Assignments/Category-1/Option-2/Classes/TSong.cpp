@@ -21,16 +21,17 @@ std::string TSong::GetTitle() const {
     return title;
 }
 
-// Returns release year of song as int
+// Returns release year of song as string
 std::string TSong::GetReleaseYear() const {
     return releaseYear;
 }
 
-// Returns genre of song as EMusicGenreType
+// Returns genre of song as string
 std::string TSong::GetGenre() const {
     return genre;
 }
 
+// Returns source of song as string
 std::string TSong::GetSource() const {
     return source;
 }

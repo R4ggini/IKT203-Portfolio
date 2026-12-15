@@ -13,15 +13,23 @@ public:
     TPlayerMenu();
     ~TPlayerMenu();
 
-    void MainMenu();
+    // Owns the player, copying would delete it twice
+    TPlayerMenu(const TPlayerMenu&) = delete;
+    TPlayerMenu& operator=(const TPlayerMenu&) = delete;
+
+    bool MainMenu(); // Returns false when there is no more input
 
     static void PrintSong(TSong *song);
 
     void ViewHistory();
 
+    void TraverseMenu();
+
     TSong* AddToQueueMenu(); // Returns the song that will be added
 
 private:
+    static int ReadInt();
+
     TPlayer* player;
 };
 

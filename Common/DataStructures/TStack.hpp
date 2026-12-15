@@ -19,18 +19,25 @@ public:
     TStack();
     ~TStack() override;
 
+    // Copying would share the nodes and delete them twice
+    TStack(const TStack&) = delete;
+    TStack& operator=(const TStack&) = delete;
+
     void Push(T *data);
     T* Pop();
     T* Peek();
     void Clear() override;
 private:
     TNode<T>* head;
+    TNode<T>* tail;
 };
 
 template <typename T>
 TStack<T>::TStack() {
+    // Creates dummy nodes at front and back and links them
     head = new TNode<T>(nullptr, nullptr, nullptr);
-    head->SetNext(new TNode<T>(nullptr, head, nullptr)); // Tail dummy node w/o pointer
+    tail = new TNode<T>(nullptr, head, nullptr);
+    head->SetNext(tail);
 }
 
 template <typename T>
@@ -58,6 +65,9 @@ void TStack<T>::Push(T* data) {
 
 template <typename T>
 T* TStack<T>::Pop() {
+    // Nothing to pop, same behaviour as TQueue::Dequeue
+    if (this->IsEmpty()) return nullptr;
+
     // Get Node
     TNode<T>* node = head->GetNext();
 
@@ -87,12 +97,14 @@ template <typename T>
 void TStack<T>::Clear() {
     TNode<T>* current = head->GetNext();
 
-    while (current->GetData() != nullptr) { // Checks for dummy tail node
+    while (current != tail) {                       // Stops at the dummy tail node
         TNode<T> *next = current->GetNext();        // Points to next node in list to keep track
         delete current;                             // Deletes node
         current = next;                             // Iterates the node to be deleted
     }
 
-    // Update size
+    // Reconnect the dummy nodes and update size
+    head->SetNext(tail);
+    tail->SetPrev(head);
     this->size = 0;
 }

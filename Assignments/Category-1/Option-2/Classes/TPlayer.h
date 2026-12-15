@@ -2,8 +2,8 @@
 // Created by Lande on 18.11.2026.
 //
 
-#ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TMENU_H
-#define IKT203_ALGORITHMS_DATASTRUCTURE_TMENU_H
+#ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TPLAYER_H
+#define IKT203_ALGORITHMS_DATASTRUCTURE_TPLAYER_H
 #include "DataStructure.h"
 #include "TSong.h"
 
@@ -13,6 +13,14 @@ class TPlayer {
 public:
     TPlayer();
     ~TPlayer();
+
+    // Owns the library, copying would delete every song twice
+    TPlayer(const TPlayer&) = delete;
+    TPlayer& operator=(const TPlayer&) = delete;
+
+    TSong* TraverseForward();
+    TSong* TraverseBackward();
+    TSong* GetTraversedSong();
 
     bool PlayNext();
     bool PlayPrevious();
@@ -39,7 +47,8 @@ private:
     TQueue<TSong>* mainQueue = nullptr;
     TQueue<TSong>* wishQueue = nullptr;
     TStack<TSong>* historyStack = nullptr;
+    TNode<TSong>* traversedSong = nullptr;
 };
 
 
-#endif //IKT203_ALGORITHMS_DATASTRUCTURE_TMENU_H
+#endif //IKT203_ALGORITHMS_DATASTRUCTURE_TPLAYER_H

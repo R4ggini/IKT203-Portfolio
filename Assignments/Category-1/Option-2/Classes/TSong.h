@@ -8,7 +8,7 @@
 
 class TSong {
 public:
-    // Creates a song with parameters artist, title, releaseYear and genre
+    // Creates a song with parameters artist, title, releaseYear, genre and source
     TSong(std::string artist, std::string title, std::string releaseYear, std::string genre, std::string source);
     // Default destructor
     ~TSong();

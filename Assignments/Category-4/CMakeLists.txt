@@ -1,10 +1,17 @@
 # "ON" = build Option 1, "OFF" = build Option 2.
-option(BUILD_CATEGORY_4_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" ON)
+option(BUILD_CATEGORY_4_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" OFF)
 
 add_executable(Category-4
     
     
     main.cpp
+        Option-2/Classes/TGraphLoader.cpp
+        Option-2/Classes/TGraphLoader.h
+        Option-2/Classes/THeapEntry.h
+        Option-2/Classes/TDijkstra.cpp
+        Option-2/Classes/TDijkstra.h
+        Option-2/Classes/Interface.cpp
+        Option-2/Classes/Interface.h
 )
 
 # Conditionally add the correct source file

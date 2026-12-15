@@ -1,10 +1,19 @@
 # "ON" = build Option 1, "OFF" = build Option 2.
-option(BUILD_CATEGORY_2_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" ON)
+option(BUILD_CATEGORY_2_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" OFF)
 
 add_executable(Category-2
-    
-    
     main.cpp
+        Option-2/Classes/TEmployee.cpp
+        Option-2/Classes/TEmployee.h
+        Option-2/Classes/EDepartment.h
+        Option-2/Sorts/MergeSort.h
+        Option-2/Sorts/QuickSort.h
+        Option-2/ArrayShenanigans/LinkedListToArray.h
+        Option-2/Searches/BinarySearch.h
+        Option-2/Classes/TInterface.cpp
+        Option-2/Classes/TInterface.h
+        Option-2/Classes/TDirectory.cpp
+        Option-2/Classes/TDirectory.h
 )
 
 # Conditionally add the correct source file

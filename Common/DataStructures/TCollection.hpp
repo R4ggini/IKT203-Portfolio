@@ -1,5 +1,4 @@
 #pragma once
-#include <ranges>
 
 /**
 * @file   TCollection.hpp

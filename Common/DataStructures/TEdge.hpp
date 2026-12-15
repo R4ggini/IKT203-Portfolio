@@ -8,3 +8,20 @@
 */
 
 // Add your template here:
+//
+// Created by Lande on 15.12.2026.
+//
+
+#ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TEDGE_H
+#define IKT203_ALGORITHMS_DATASTRUCTURE_TEDGE_H
+class TVertex;
+
+
+struct TEdge {
+    TVertex* from;
+    TVertex* to;
+    float weight;
+};
+
+
+#endif //IKT203_ALGORITHMS_DATASTRUCTURE_TEDGE_H

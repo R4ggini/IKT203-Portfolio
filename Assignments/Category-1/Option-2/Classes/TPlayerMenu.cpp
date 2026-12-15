@@ -5,6 +5,7 @@
 #include "TPlayerMenu.h"
 
 #include <iostream>
+#include <limits>
 #include "DataStructure.h"
 #include "TPlayer.h"
 
@@ -16,48 +17,56 @@ TPlayerMenu::~TPlayerMenu() {
     delete player;
 }
 
-void TPlayerMenu::MainMenu() {
+bool TPlayerMenu::MainMenu() {
     if (player->GetCurrentSong()) {
         std::cout << "Now playing " << player->GetCurrentSong()->GetTitle() << " by " << player->GetCurrentSong()->GetArtist() << std::endl;
     }
 
     std::cout << "===== Menu =====" << std::endl
-        << "1. Play next song" << std::endl
-        << "2. Play previous song" << std::endl
-        << "3. Add song to priority queue" << std::endl
-        << "4. Add song to queue" << std::endl
-        << "5. View history" << std::endl;
+        << "1. Browse library" << std::endl
+        << "2. Play next song" << std::endl
+        << "3. Play previous song" << std::endl
+        << "4. Add song to priority queue" << std::endl
+        << "5. Add song to queue" << std::endl
+        << "6. View history" << std::endl
+        << "0. Exit" << std::endl;
 
-    int choice;
-    std::cin >> choice;
+    int choice = ReadInt();
+    if (std::cin.eof()) return false;
 
     TSong* newSong = nullptr; // Ptr to song that will be added to queue
 
     switch (choice) {
-        case 1: // Play next song
+        case 1: // Browse library
+            TraverseMenu();
+            break;
+        case 2: // Play next song
             if (!player->PlayNext()) std::cout << "No songs in queue" << std::endl;
 
             break;
-        case 2: // Play previous song
+        case 3: // Play previous song
             if (!player->PlayPrevious()) std::cout << "No songs in history" << std::endl;
             break;
-        case 3: // Add song to priority queue
+        case 4: // Add song to priority queue
             newSong = AddToQueueMenu();
 
-            if (!player->AddToPriorityQueue(newSong) && newSong != nullptr) std::cout << "Couldn't add song to queue" << std::endl;
+            if (newSong != nullptr && !player->AddToPriorityQueue(newSong)) std::cout << "Couldn't add song to queue" << std::endl;
             break;
-        case 4: // Add to standard queue
+        case 5: // Add to standard queue
             newSong = AddToQueueMenu();
 
-            if (!player->AddToQueue(newSong) && newSong != nullptr) std::cout << "Couldn't add song to queue" << std::endl;
+            if (newSong != nullptr && !player->AddToQueue(newSong)) std::cout << "Couldn't add song to queue" << std::endl;
             break;
-        case 5: // View history
+        case 6: // View history
             ViewHistory();
             break;
+        case 0:
+            return false;
         default: // Invalid input safeguard
             std::cout << "Invalid input" << std::endl;
             break;
     }
+    return true;
 }
 
 void TPlayerMenu::PrintSong(TSong* song) {
@@ -69,16 +78,16 @@ TSong* TPlayerMenu::AddToQueueMenu() {
         << "1. Title" << std::endl
         << "2. Artist" << std::endl;
 
-    int choice;
-    std::cin >> choice;
-    std::getchar();
+    int choice = ReadInt();
+    if (std::cin.eof()) return nullptr;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     std::cout << "What do you want to search?:" << std::endl;
     std::string searchParameter;
     std::getline(std::cin, searchParameter);
 
-    // To keep track of returned data
-    auto* resultList = new TLinkedList<TSong>(false);
+    // Filled by SearchFor, which returns nullptr when nothing matches
+    TLinkedList<TSong>* resultList = nullptr;
 
     switch (choice) {
         case 1:
@@ -89,14 +98,12 @@ TSong* TPlayerMenu::AddToQueueMenu() {
             break;
         default:
             std::cout << "Invalid input" << std::endl;
-            break;
+            return nullptr; // Nothing to choose from
     }
 
     // Removes OoB runtime errors from later code with an early return
     if (resultList == nullptr) {
         std::cout << "No songs found" << std::endl;
-
-        delete resultList;
         return nullptr;
     }
 
@@ -106,7 +113,7 @@ TSong* TPlayerMenu::AddToQueueMenu() {
     }
 
     std::cout << "Select song to add (0 to exit):" << std::endl;
-    std::cin >> choice;
+    choice = ReadInt();
 
     // Returns data ptr
     for (TNode<TSong>* currentNode = resultList->GetHead(); currentNode != resultList->GetTail(); currentNode = currentNode->GetNext()) {
@@ -141,4 +148,52 @@ void TPlayerMenu::ViewHistory() {
     delete tempStack;
 
     std::cout << std::endl;
+}
+
+void TPlayerMenu::TraverseMenu() {
+    TSong* song = player->GetTraversedSong();
+    if (song == nullptr) {
+        std::cout << "The library is empty" << std::endl;
+        return;
+    }
+
+    std::cout << "Current song is ";
+    PrintSong(song);
+
+    while (true) {
+        std::cout << "Do you wish to traverse the library" << std::endl
+            << "1. Backwards" << std::endl
+            << "2. Forwards" << std::endl
+            << "0. Exit" << std::endl;
+
+        int input = ReadInt();
+        if (input == 0 || std::cin.eof()) return;
+
+        if (input == 1) song = player->TraverseBackward();
+        else if (input == 2) song = player->TraverseForward();
+        else {
+            std::cout << "Invalid input" << std::endl;
+            continue;
+        }
+
+        // Traverse methods return nullptr when there is nothing further in that direction
+        if (song == nullptr) {
+            std::cout << (input == 1 ? "Start of library" : "End of library") << std::endl;
+        } else {
+            std::cout << "Current song is ";
+            PrintSong(song);
+        }
+    }
+}
+
+// Reads a number, asking again until a valid one is entered. Returns -1 at end of input.
+int TPlayerMenu::ReadInt() {
+    int value;
+    while (!(std::cin >> value)) {
+        if (std::cin.eof()) return -1;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Please enter a number: ";
+    }
+    return value;
 }
