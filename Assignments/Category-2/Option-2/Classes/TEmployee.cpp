@@ -1,7 +1,3 @@
-//
-// Created by Lande on 30.11.2026.
-//
-
 #include "TEmployee.h"
 
 #include <random>

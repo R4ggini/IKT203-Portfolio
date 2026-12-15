@@ -1,7 +1,3 @@
-//
-// Created by Lande on 30.11.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_MERGESORT_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_MERGESORT_H
 #include "DataStructures/TLinkedList.hpp"

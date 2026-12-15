@@ -9,10 +9,6 @@
 
 // Add your template here:
 
-//
-// Created by Lande on 15.12.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TVERTEX_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_TVERTEX_H
 #include <string>

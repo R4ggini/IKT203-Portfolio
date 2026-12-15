@@ -1,7 +1,3 @@
-//
-// Created by Lande on 04.12.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_LINKEDLISTTOARRAY_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_LINKEDLISTTOARRAY_H
 #include "DataStructures/TLinkedList.hpp"

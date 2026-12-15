@@ -8,9 +8,6 @@
 */
 
 // Add your template here:
-//
-// Created by Lande on 15.12.2026.
-//
 
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TEDGE_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_TEDGE_H

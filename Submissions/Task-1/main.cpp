@@ -122,7 +122,7 @@ int main() {
     {
         std::cout << "2 b: Making It Readable with Type Aliases" << std::endl;
         GreetPtr greetPtr = &Greet;
-        std::cout << greetPtr("Ragnar") << std::endl;
+        std::cout << greetPtr("World") << std::endl;
     }
 
     {

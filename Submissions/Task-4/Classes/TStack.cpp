@@ -1,7 +1,3 @@
-//
-// Created by Lande on 10.11.2026.
-//
-
 #include "TStack.h"
 
 void TStack::Push(int item) {

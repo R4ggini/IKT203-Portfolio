@@ -1,7 +1,3 @@
-//
-// Created by Lande on 15.12.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TDIRECTORY_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_TDIRECTORY_H
 #include <string>

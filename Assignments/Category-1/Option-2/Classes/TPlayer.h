@@ -1,7 +1,3 @@
-//
-// Created by Lande on 18.11.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_TPLAYER_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_TPLAYER_H
 #include "DataStructure.h"

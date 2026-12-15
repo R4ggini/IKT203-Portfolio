@@ -1,7 +1,3 @@
-//
-// Created by Lande on 15.12.2026.
-//
-
 #include "TExpressionNode.h"
 
 #include <cmath>

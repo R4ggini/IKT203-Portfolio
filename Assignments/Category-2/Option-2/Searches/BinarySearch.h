@@ -1,7 +1,3 @@
-//
-// Created by Lande on 14.12.2026.
-//
-
 #ifndef IKT203_ALGORITHMS_DATASTRUCTURE_BINARYSEARCH_H
 #define IKT203_ALGORITHMS_DATASTRUCTURE_BINARYSEARCH_H
 #include "../Classes/TEmployee.h"

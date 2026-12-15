@@ -1,7 +1,3 @@
-//
-// Created by Lande on 15.12.2026.
-//
-
 #include "TDirectory.h"
 
 #include "StructureReader.h"

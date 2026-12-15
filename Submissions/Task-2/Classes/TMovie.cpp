@@ -1,7 +1,3 @@
-//
-// Created by Lande on 10.11.2026.
-//
-
 #include "TMovie.h"
 
 // 1.1 c

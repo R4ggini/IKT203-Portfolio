@@ -1,7 +1,3 @@
-//
-// Created by Lande on 14.12.2026.
-//
-
 #include "TVariable.h"
 
 TVariable::TVariable(std::string key, double value) : name(key), value(value) {}

@@ -1,7 +1,3 @@
-//
-// Created by Lande on 15.11.2026.
-//
-
 #include "TLinkedList.h"
 
 #include <chrono>

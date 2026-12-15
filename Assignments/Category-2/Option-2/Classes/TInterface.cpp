@@ -1,7 +1,3 @@
-//
-// Created by Lande on 14.12.2026.
-//
-
 #include "TInterface.h"
 
 #include <iostream>

@@ -1,7 +1,3 @@
-//
-// Created by Lande on 19.11.2026.
-//
-
 #include "TPlayerMenu.h"
 
 #include <iostream>

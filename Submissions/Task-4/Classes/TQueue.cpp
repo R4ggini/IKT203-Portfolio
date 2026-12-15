@@ -1,7 +1,3 @@
-//
-// Created by Lande on 10.11.2026.
-//
-
 #include "TQueue.h"
 
 int TQueue::Enqueue(int item) {

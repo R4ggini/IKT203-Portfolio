@@ -1,7 +1,3 @@
-//
-// Created by Lande on 10.11.2026.
-//
-
 #include "TMovieNode.h"
 
 TMovieNode::TMovieNode(TMovie* movie, TMovieNode* prev, TMovieNode *next) : data(movie), prev(prev), next(next) {}
